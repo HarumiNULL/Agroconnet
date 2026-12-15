@@ -16,3 +16,13 @@ class UsuarioRespuesta(BaseModel):
     fecha_registro: datetime.date 
 
     model_config= ConfigDict(from_attributes=True)
+
+
+class UsuarioLogin(BaseModel):
+    correo: str
+    clave: str
+
+class TokenRespuesta(BaseModel):
+    access_token: str 
+    token_type: str
+    rol_id: int 
