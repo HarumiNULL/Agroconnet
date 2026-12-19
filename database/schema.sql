@@ -69,6 +69,7 @@ CREATE TABLE producto (
     categoria_id INT,
     nombre VARCHAR(255) NOT NULL,
     qr_codigo_base VARCHAR(255),
+    imagen_url VARCHAR(500),
     CONSTRAINT fk_producto_categoria FOREIGN KEY (categoria_id) REFERENCES categoria(id)
 );
 
