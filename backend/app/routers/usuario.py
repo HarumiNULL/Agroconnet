@@ -4,7 +4,7 @@ from app.database import obtener_sesion
 from app.models.usuario import Usuario
 from app.schemas.usuario import UsuarioCrear, UsuarioRespuesta, UsuarioLogin, TokenRespuesta
 import datetime
-from app.seguridad import crear_token_acceso, encriptar_clave, verificar_clave
+from app.seguridad import crear_token_acceso, encriptar_clave, verificar_clave, obtener_usuario_actual
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 
@@ -43,3 +43,13 @@ def iniciar_sesion(datos: UsuarioLogin, db: Session = Depends(obtener_sesion)):
         "token_type": "bearer",
         "rol_id" : usuario.rol_id
     }
+
+@router.get("/yo", response_model=UsuarioRespuesta)
+def ver_mi_perfil (
+    usuario_actual: dict = Depends(obtener_usuario_actual),
+    db: Session = Depends(obtener_sesion)
+):
+    usuario = db.query(Usuario).filter(Usuario.id == usuario_actual["id"]).first()
+    if not usuario:
+        raise HTTPException(status_code=404, detail="Usuario no conectado")
+    return usuario
