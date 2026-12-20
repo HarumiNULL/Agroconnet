@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends
 from sqlalchemy import text 
 from sqlalchemy.orm import Session
 from app.database import obtener_sesion
-from app.routers import usuario, agricultor, categoria, producto
+from app.routers import usuario, agricultor, categoria, producto, inventario_agricultor, unidad_medida
 
 app = FastAPI(title="agroconnect")
 
@@ -15,3 +15,5 @@ app.include_router(usuario.router)
 app.include_router(agricultor.router)
 app.include_router(categoria.router)
 app.include_router(producto.router)
+app.include_router(inventario_agricultor.router)
+app.include_router(unidad_medida.router)
