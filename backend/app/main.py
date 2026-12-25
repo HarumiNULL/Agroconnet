@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.database import obtener_sesion
 from app.routers import usuario, agricultor, categoria, producto, inventario_agricultor, unidad_medida, variante_precio, distribuidor
-
+from app.routers import pedido
 app = FastAPI(title="agroconnect")
 
 @app.get("/estado-sistema")
@@ -19,3 +19,4 @@ app.include_router(inventario_agricultor.router)
 app.include_router(unidad_medida.router)
 app.include_router(variante_precio.router)
 app.include_router(distribuidor.router)
+app.include_router(pedido.router)
